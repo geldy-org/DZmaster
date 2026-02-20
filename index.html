@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>IS STUDY ULTIMATE | FULL SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+</head>
+<body>
+    <div id="cyber-bg"></div> <div class="main-wrapper">
+        <header>
+            <div class="logo">IS STUDY <span>ULTIMATE</span></div>
+            <div class="system-status">System: <span class="online">ONLINE</span></div>
+        </header>
+
+        <section class="core">
+            <div class="toolbar">
+                <button onclick="setMode('solve')">РЕШЕНИЕ</button>
+                <button onclick="setMode('essay')">ЭССЕ</button>
+                <button onclick="setMode('graph')">ГРАФИКИ</button>
+                <button onclick="setMode('translate')">ПЕРЕВОД</button>
+            </div>
+
+            <div class="input-area">
+                <div class="input-header">
+                    <input type="text" id="subject-tag" placeholder="#ПРЕДМЕТ">
+                    <div class="ai-controls">
+                        <select id="ai-model">
+                            <option value="gpt4">NEURAL CORE: ULTRA</option>
+                            <option value="math">MATH ENGINE: PRO</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <textarea id="main-input" placeholder="Вставь текст, формулу или загрузи фото..."></textarea>
+                
+                <div class="drop-zone" id="drop-zone">
+                    <span>ПЕРЕТАЩИ ФОТО СЮДА ИЛИ КЛИКНИ</span>
+                    <input type="file" id="file-input" hidden>
+                </div>
+
+                <button id="main-execute" class="pulse-btn">ЗАПУСТИТЬ АНАЛИЗ</button>
+            </div>
+
+            <div id="output-container" class="hidden">
+                <div class="output-nav">
+                    <button onclick="copyResult()">КОПИРОВАТЬ</button>
+                    <button onclick="downloadPDF()">СКАЧАТЬ PDF</button>
+                    <button onclick="speakResult()">ОЗВУЧИТЬ</button>
+                </div>
+                <div id="final-result"></div>
+                <div id="graph-box"></div> </div>
+        </section>
+    </div>
+
+    <script src="engine.js"></script>
+</body>
+</html>
